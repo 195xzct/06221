@@ -1,0 +1,2114 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>阆中市居家养老服务包原型</title>
+  <style>
+    :root{--green:#24bd66;--green-dark:#169753;--bg:#f4f1e7;--ink:#24342e;--muted:#788b84;--orange:#ff7f17;--blue:#4f82cc;--amber:#e78926;--line:#e9f0eb;--shadow:0 14px 34px rgba(38,68,50,.09)}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(180deg,#fafbf8,#ebe7dc);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink)}
+    .phone{width:390px;height:844px;background:var(--bg);position:relative;overflow:hidden;box-shadow:0 24px 80px rgba(20,35,28,.2)}
+    .status{height:35px;padding:9px 18px 0;background:#fff;display:flex;justify-content:space-between;font-size:13px;font-weight:800}.net{display:flex;align-items:center;gap:4px;font-size:12px}.net i{width:4px;border-radius:4px;background:#222;display:block}.net i:nth-child(1){height:5px;opacity:.45}.net i:nth-child(2){height:8px;opacity:.65}.net i:nth-child(3){height:11px;opacity:.85}.net i:nth-child(4){height:13px}
+    .top{height:56px;background:#fff;display:grid;grid-template-columns:54px 1fr 54px;align-items:center;padding:0 12px;text-align:center;font-size:17px;font-weight:900}.more{justify-self:end;width:42px;height:28px;border-radius:16px;display:grid;place-items:center;background:#f5f6f5;font-size:18px}
+    .green-top{background:linear-gradient(180deg,#25bd63,#37ce74);padding:12px 12px 14px}.search{height:34px;border-radius:18px;background:rgba(19,116,58,.28);color:rgba(255,255,255,.92);display:flex;align-items:center;gap:8px;padding:0 14px;font-size:13px;font-weight:700}.glass{width:14px;height:14px;border:2px solid #fff;border-radius:50%;position:relative;opacity:.9;flex:0 0 auto}.glass:after{content:"";position:absolute;width:7px;height:2px;right:-6px;bottom:-3px;border-radius:2px;background:#fff;transform:rotate(45deg)}
+    .scroll{height:739px;overflow-y:auto;padding:10px 12px 92px;scrollbar-width:none}.scroll::-webkit-scrollbar{display:none}
+    .hero{height:207px;border-radius:12px;padding:0;background:#fff;box-shadow:var(--shadow);position:relative;overflow:hidden;cursor:pointer}.hero img{width:100%;height:100%;display:block;object-fit:cover}
+    .subsidy{margin-top:10px;min-height:44px;border-radius:10px;background:#fff9ef;box-shadow:var(--shadow);display:flex;align-items:center;gap:9px;padding:8px 12px;color:#936a3c;font-size:12px;font-weight:800;cursor:pointer}.subsidy .icon{width:24px;height:24px;border-radius:8px;background:#ffedd4;color:#e28725;display:grid;place-items:center;font-weight:950;flex:0 0 auto}
+    .service-module{margin-top:14px;border-radius:22px;background:rgba(255,255,255,.96);box-shadow:var(--shadow);padding:14px 14px 16px}.section-title{display:flex;align-items:center;gap:8px;margin:0 0 12px}.section-title i{width:5px;height:20px;border-radius:4px;background:var(--green)}.section-title h2{margin:0;font-size:18px;font-weight:950;line-height:1}.elder-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:12px}.elder-card{height:88px;border:1px solid var(--line);border-radius:16px;background:#fff;color:#65776f;display:grid;place-items:center;text-align:center;position:relative;box-shadow:0 8px 22px rgba(34,62,47,.05);cursor:pointer}.elder-card b{display:block;font-size:18px;line-height:1.1;margin-bottom:8px}.elder-card span{display:block;font-size:12px;font-weight:800}.elder-card.active{border:2px solid var(--green);background:linear-gradient(180deg,#f5fff8,#fff);color:var(--green-dark)}.elder-card.type-B.active{border-color:var(--blue);color:var(--blue);background:linear-gradient(180deg,#f5f9ff,#fff)}.elder-card.type-C.active{border-color:var(--amber);color:var(--amber);background:linear-gradient(180deg,#fff8ec,#fff)}
+    .budget-line{display:grid;grid-template-columns:1fr 52px;gap:0;height:42px;border-radius:16px;border:1px solid #e5f0e9;background:#fff;overflow:hidden;margin-bottom:14px;box-shadow:0 6px 16px rgba(34,62,47,.04)}.budget-line input{border:0;outline:0;padding:0 13px;background:transparent;color:#263930;font-size:14px;font-weight:850}.budget-line input::placeholder{color:#a0aba6}.budget-line button{border:0;background:#eef8f1;color:var(--green-dark);font-size:13px;font-weight:950;cursor:pointer}
+    .sub-title{display:flex;align-items:center;gap:8px;margin:0 0 10px}.sub-title i{width:5px;height:20px;border-radius:4px;background:var(--green)}.sub-title h3{margin:0;font-size:18px;font-weight:950}.package-card{border:1px solid #dff0e5;border-radius:18px;background:linear-gradient(135deg,#fbfffc 0%,#fff 58%,#f1fbf5 100%);box-shadow:0 12px 30px rgba(28,63,43,.08);padding:14px 14px 16px;cursor:pointer}.rec-badge{display:inline-flex;height:26px;align-items:center;gap:5px;padding:0 11px;border-radius:13px;background:#2dbb6b;color:#fff;font-size:12px;font-weight:950;margin-bottom:12px}.package-head{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:start}.package-name{font-size:22px;line-height:1.25;font-weight:950;color:#263930}.package-price{color:var(--orange);font-size:38px;line-height:1;font-weight:950;white-space:nowrap}.package-price small{font-size:14px;color:#95a29c;font-weight:900}.tags{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 14px}.tags span{height:24px;padding:0 10px;border-radius:12px;background:#edf8f1;color:#5d7a6c;display:inline-flex;align-items:center;font-size:12px;font-weight:850}.service-grid{display:grid;grid-template-columns:repeat(3,1fr);border-radius:14px;background:#fff;box-shadow:inset 0 0 0 1px #eef3ef;overflow:hidden}.service-item{min-height:62px;padding:10px 8px;border-right:1px solid #edf2ee;border-bottom:1px solid #edf2ee}.service-item:nth-child(3n){border-right:0}.service-item:nth-last-child(-n+3){border-bottom:0}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px #dff6e8;margin-right:5px}.service-item b{display:block;font-size:12px;line-height:1.2;margin-bottom:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.service-item span{display:block;color:#7d8e87;font-size:12px;font-weight:850}.assurance{height:34px;border-radius:17px;background:#eef8f1;color:#5d806f;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;font-size:12px;font-weight:850}.actions{display:grid;grid-template-columns:1fr 1.05fr;gap:10px;margin-top:14px}.ghost,.primary{height:42px;border-radius:16px;font-size:14px;font-weight:950;cursor:pointer}.ghost{border:1px solid var(--green);background:#fff;color:var(--green-dark)}.primary{border:0;background:linear-gradient(180deg,#31c96f,#1faf5a);color:#fff;box-shadow:0 10px 20px rgba(34,182,96,.24)}
+    .match-bar{margin-top:10px;min-height:58px;border-radius:18px;background:#fff;box-shadow:var(--shadow);display:grid;grid-template-columns:1fr 112px;align-items:center;gap:10px;padding:12px 14px}.match-bar b{display:block;font-size:16px;line-height:1;font-weight:950}.match-bar span{display:block;margin-top:6px;color:#7f9189;font-size:12px;font-weight:800}.match-btn{height:36px;border:0;border-radius:18px;background:linear-gradient(180deg,#35ce72,#22b75d);color:#fff;font-size:13px;font-weight:950;box-shadow:0 8px 16px rgba(34,182,96,.22);cursor:pointer}
+    .original-products{margin-top:12px;border-radius:14px;overflow:hidden;box-shadow:var(--shadow);background:#fff}.original-products img{width:100%;display:block}.bottom{position:absolute;left:0;right:0;bottom:0;height:72px;background:rgba(255,255,255,.96);display:grid;grid-template-columns:repeat(4,1fr);box-shadow:0 -8px 24px rgba(30,58,43,.08);padding-top:8px;z-index:10}.nav-item{color:#9ba39f;display:grid;justify-items:center;align-content:start;gap:5px;font-size:11px;font-weight:850}.nav-item.active{color:var(--green-dark)}.nav-mark{width:24px;height:24px;border:3px solid currentColor;border-radius:8px;opacity:.75}.active .nav-mark{border-radius:14px 14px 6px 6px;background:currentColor;box-shadow:inset 0 -9px 0 rgba(255,255,255,.72)}
+    .sheet-mask{position:absolute;inset:0;z-index:30;opacity:0;pointer-events:none;background:rgba(22,35,29,.42);transition:opacity .2s ease}.sheet-mask.show{opacity:1;pointer-events:auto}.sheet{position:absolute;left:0;right:0;bottom:0;max-height:78%;overflow:auto;background:#fff;border-radius:24px 24px 0 0;padding:12px 16px 18px;box-shadow:0 -20px 50px rgba(24,43,33,.22);transform:translateY(102%);transition:transform .24s ease}.sheet-mask.show .sheet{transform:translateY(0)}.handle{width:44px;height:5px;border-radius:5px;background:#dfe5e1;margin:0 auto 14px}.sheet-head{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;margin-bottom:12px}.sheet-title{margin:0;font-size:21px;line-height:1.16;font-weight:950}.sheet-sub{margin:6px 0 0;color:#7f9189;font-size:12px;line-height:1.45;font-weight:800}.sheet-price{color:#f08a23;font-size:30px;line-height:1;font-weight:950;white-space:nowrap}.detail-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px}.detail{border-radius:13px;background:#f7faf7;padding:10px;min-height:58px}.detail b{display:block;font-size:13px;margin-bottom:4px}.detail span{color:#7a8983;font-size:11px;line-height:1.35;font-weight:750}.service-list{margin:0;padding:0;list-style:none;display:grid;gap:8px;max-height:190px;overflow:auto}.service-list li{border:1px solid var(--line);border-radius:12px;padding:9px 10px;display:grid;grid-template-columns:1fr auto;gap:10px;color:#52645d;font-size:12px;font-weight:800}.service-list strong{color:#26342f;font-size:13px}.sheet-actions{display:grid;grid-template-columns:1fr 1.4fr;gap:10px;margin-top:14px}.sheet-actions button{height:42px;border-radius:21px;border:0;font-weight:950;font-size:14px;cursor:pointer}.sheet-actions .ghost-btn{background:#eef8f1;color:var(--green-dark)}.sheet-actions .primary-btn{background:linear-gradient(180deg,#35ce72,#22b75d);color:#fff}.quiz{display:grid;gap:10px}.question{font-weight:950;font-size:15px}.choices{display:grid;gap:8px}.choice{border:1px solid #e8eee9;border-radius:13px;background:#fff;padding:11px;text-align:left;color:#33443d;font-weight:900;cursor:pointer}.choice.selected{border-color:#31c56b;background:#edfff3;color:var(--green-dark)}.result{display:none;border-radius:15px;background:#f4fff7;padding:12px;border:1px solid #d8f2e1}.result.show{display:block}.result b{display:block;font-size:16px;margin-bottom:5px;color:var(--green-dark)}.result p{margin:0;font-size:12px;line-height:1.55;color:#61736c;font-weight:800}
+    .detail-page{position:fixed;left:50%;top:50%;width:min(390px,100vw);height:min(844px,100vh);transform:translate(-50%,-50%);z-index:40;display:none;background:linear-gradient(160deg,#fffdf7 0%,#fbfffc 48%,#f3faf5 100%);overflow:auto;padding:0 12px 18px}.detail-page.show{display:block}.detail-top{height:56px;display:grid;grid-template-columns:42px 1fr 42px;align-items:center;position:sticky;top:0;z-index:2;background:linear-gradient(180deg,rgba(255,253,247,.98),rgba(255,253,247,.88))}.detail-back{width:34px;height:34px;border:0;background:transparent;color:#1f2e28;font-size:28px;line-height:1;cursor:pointer}.detail-top h1{margin:0;text-align:center;font-size:18px;font-weight:950;color:#17251f}.detail-hero{position:relative;border:1px solid #dfeee4;border-radius:16px;background:linear-gradient(135deg,#fff 0%,#fbfffc 58%,#edf9f1 100%);box-shadow:0 12px 28px rgba(28,63,43,.08);padding:13px 14px 16px;overflow:hidden}.detail-hero:after{content:"";position:absolute;right:-38px;bottom:-54px;width:128px;height:128px;border-radius:50%;background:rgba(43,188,104,.08);box-shadow:-42px -36px 0 rgba(43,188,104,.06)}.detail-hero .rec-badge{position:relative;z-index:1;margin-bottom:12px}.detail-hero-main{position:relative;z-index:1;display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}.detail-hero-name{font-size:20px;font-weight:950;line-height:1.25;color:#17251f}.detail-hero-price{color:var(--orange);font-size:40px;font-weight:950;line-height:1;white-space:nowrap}.detail-hero-price small{font-size:14px;color:#8d9a94;font-weight:900}.detail-summary{position:relative;z-index:1;margin:9px 0 0;color:#60736b;font-size:12px;line-height:1.55;font-weight:800}.detail-section{margin-top:12px;border:1px solid #e6eee8;border-radius:16px;background:rgba(255,255,255,.96);box-shadow:0 10px 24px rgba(28,63,43,.06);padding:13px 14px}.detail-section-title{display:flex;align-items:center;gap:8px;margin-bottom:12px;font-size:17px;font-weight:950;color:#1f2e28}.detail-section-title i{width:5px;height:19px;border-radius:4px;background:var(--green)}.detail-service-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0}.detail-service-row{min-height:44px;padding:9px 8px;border-bottom:1px solid #edf2ee;color:#5c6c65;font-size:12px;font-weight:850}.detail-service-row:nth-child(odd){border-right:1px solid #edf2ee}.detail-service-row:nth-last-child(-n+2){border-bottom:0}.detail-service-row b{color:#263930;font-size:13px;margin-right:5px}.detail-lines{display:grid;gap:9px}.detail-line{display:grid;grid-template-columns:68px 1fr;gap:8px;border-bottom:1px solid #edf2ee;padding-bottom:9px;color:#5e6f68;font-size:13px;font-weight:850}.detail-line:last-child{border-bottom:0;padding-bottom:0}.detail-line b{color:#263930}.process{display:grid;grid-template-columns:repeat(4,1fr);align-items:center;text-align:center}.process-step{position:relative;color:#63766d;font-size:11px;font-weight:850}.process-step:not(:last-child):after{content:"";position:absolute;right:-16px;top:20px;width:32px;border-top:1px dashed #80c59d}.process-num{width:44px;height:44px;border-radius:50%;background:#f1fbf5;border:1px solid #dcefe4;margin:0 auto 6px;display:grid;place-items:center;color:var(--green-dark);font-size:15px;font-weight:950}.guarantee{display:grid;grid-template-columns:repeat(3,1fr);gap:0;text-align:center;color:#63766d;font-size:12px;font-weight:850}.guarantee span{border-right:1px solid #edf2ee}.guarantee span:last-child{border-right:0}.guarantee b{color:var(--green-dark);margin-right:4px}.detail-fixed-actions{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1.22fr;gap:12px;margin-top:14px;padding:0 0 4px;background:transparent;box-shadow:none}.detail-fixed-actions button{height:48px;border-radius:15px;font-size:15px;font-weight:950;cursor:pointer}.detail-fixed-actions .back-list{border:1px solid var(--green);background:#fff;color:var(--green-dark)}.detail-fixed-actions .order-now{border:0;background:linear-gradient(180deg,#32ca70,#1eae59);color:#fff;box-shadow:0 10px 22px rgba(34,182,96,.24)}
+  </style>
+</head>
+<body>
+  <main class="phone">
+    <div class="status"><span>2:16</span><div class="net"><i></i><i></i><i></i><i></i><span>5G</span><span>70%</span></div></div>
+    <div class="top"><div></div><div>服务</div><div class="more">···</div></div>
+    <div class="green-top"><div class="search"><span class="glass"></span>搜索养老服务、套餐、服务包...</div></div>
+    <div class="scroll">
+      <section class="hero" data-action="match"><img src="./original-campaign-banner.png" alt="充话费送养老服务 一元孝行天下" /></section>
+      <div class="subsidy" data-action="subsidy"><div class="icon">补</div><div>全档位可核销本地养老补贴、养老消费券，服务次数可灵活调整</div></div>
+      <section class="service-module">
+        <div class="section-title"><i></i><h2>选择长者状态</h2></div>
+        <div class="elder-tabs"><button class="elder-card type-A active" data-type="A"><b>A 自理</b><span>生活能自理</span></button><button class="elder-card type-B" data-type="B"><b>B 半自理</b><span>部分生活需帮助</span></button><button class="elder-card type-C" data-type="C"><b>C 卧床</b><span>生活完全需照护</span></button></div>
+        <div class="budget-line"><input id="budgetInput" inputmode="numeric" placeholder="输入预算，如 500" /><button id="budgetBtn">查询</button></div>
+        <div class="sub-title"><i></i><h3>适合您的套餐</h3></div>
+        <article class="package-card" id="packageCard"></article>
+      </section>
+      <div class="match-bar"><div><b>不知道选哪档？</b><span>按老人状态推荐价位与类型</span></div><button class="match-btn" data-action="match">帮我匹配</button></div>
+      <section class="original-products"><img src="./original-product-list-section.png" alt="融合养老商品套餐列表" /></section>
+    </div>
+    <nav class="bottom"><div class="nav-item"><div class="nav-mark"></div><span>首页</span></div><div class="nav-item active"><div class="nav-mark"></div><span>服务+</span></div><div class="nav-item"><div class="nav-mark"></div><span>工作台</span></div><div class="nav-item"><div class="nav-mark"></div><span>我的</span></div></nav>
+    <div class="sheet-mask" id="sheetMask"><div class="sheet" id="sheet"></div></div>
+    <section class="detail-page" id="detailPage"></section>
+  </main>
+  <script>
+    const packages = [
+    {
+        "id":  "A100",
+        "price":  100,
+        "type":  "A",
+        "name":  "暖心基础·自理独居",
+        "adapt":  "自理、空巢老人，基础陪伴+简易仪容清洁",
+        "brief":  "上门探访2次｜基础仪容清洁1次｜健康监测4次",
+        "services":  [
+                         {
+                             "item":  "上门探访",
+                             "content":  "居家安全巡查、陪伴聊天",
+                             "times":  "2次"
+                         },
+                         {
+                             "item":  "基础仪容清洁",
+                             "content":  "洗脸、洗手、口腔梳理",
+                             "times":  "1次"
+                         },
+                         {
+                             "item":  "健康监测",
+                             "content":  "血压、血糖测量登记",
+                             "times":  "4次"
+                         }
+                     ]
+    },
+    {
+        "id":  "B100",
+        "price":  100,
+        "type":  "B",
+        "name":  "简易养护·轻度慢病",
+        "adapt":  "轻度慢性病、轻微行动不便，侧重日常健康管理",
+        "brief":  "上门探访1次｜基础仪容清洁1次｜健康监测4次",
+        "services":  [
+                         {
+                             "item":  "上门探访",
+                             "content":  "谈心、居家隐患检查",
+                             "times":  "1次"
+                         },
+                         {
+                             "item":  "基础仪容清洁",
+                             "content":  "梳头、手部整理",
+                             "times":  "1次"
+                         },
+                         {
+                             "item":  "健康监测",
+                             "content":  "常规体征检测记录",
+                             "times":  "4次"
+                         },
+                         {
+                             "item":  "远程电话关怀",
+                             "content":  "用药、健康电话提醒",
+                             "times":  "2次"
+                         }
+                     ]
+    },
+    {
+        "id":  "C100",
+        "price":  100,
+        "type":  "C",
+        "name":  "简易床护·短期轻度卧床",
+        "adapt":  "短期卧床、轻度失能老人，基础翻身防压疮照料",
+        "brief":  "翻身护理2次｜基础仪容清洁1次｜健康监测4次",
+        "services":  [
+                         {
+                             "item":  "翻身护理",
+                             "content":  "体位调整、背部轻柔按摩",
+                             "times":  "2次"
+                         },
+                         {
+                             "item":  "基础仪容清洁",
+                             "content":  "面部手部简易整理",
+                             "times":  "1次"
+                         },
+                         {
+                             "item":  "健康监测",
+                             "content":  "血压血糖基础筛查",
+                             "times":  "4次"
+                         }
+                     ]
+    },
+    {
+        "id":  "A200",
+        "price":  200,
+        "type":  "A",
+        "name":  "生活照料·完全自理",
+        "adapt":  "自理老人，助餐+全套仪容清洁+日常巡查",
+        "brief":  "全套基础仪容助洁1次｜上门探访2次｜助餐服务3次",
+        "services":  [
+                         {
+                             "item":  "全套基础仪容助洁",
+                             "content":  "洗头、剪指甲、梳头洁面",
+                             "times":  "1次"
+                         },
+                         {
+                             "item":  "上门探访",
+                             "content":  "居家陪伴、安全检查",
+                             "times":  "2次"
+                         },
+                         {
+                             "item":  "助餐服务",
+                             "content":  "热饭、协助自主进食",
+                             "times":  "3次"
+                         },
+                         {
+                             "item":  "健康监测",
+                             "content":  "血压血糖定期监测",
+                             "times":  "4次"
+                         }
+                     ]
+    },
+    {
+        "id":  "B200",
+        "price":  200,
+        "type":  "B",
+        "name":  "慢病养护·半自理慢病",
+        "adapt":  "高血压、糖尿病，行动轻度受限老人",
+        "brief":  "基础仪容全套整理1次｜半身简易关节拉伸1次｜助餐服务2次",
+        "services":  [
+                         {
+                             "item":  "基础仪容全套整理",
+                             "content":  "洗脸、梳头、修手足甲",
+                             "times":  "1次"
+                         },
+                         {
+                             "item":  "半身简易关节拉伸",
+                             "content":  "肩颈、下肢放松活动",
+                             "times":  "1次"
+                         },
+                         {
+                             "item":  "助餐服务",
+                             "content":  "端饭、辅助用餐",
+                             "times":  "2次"
+                         },
+                         {
+                             "item":  "健康监测",
+                             "content":  "多时段体征记录",
+                             "times":  "4次"
+                         },
+                         {
+                             "item":  "远程用药指导",
+                             "content":  "电话提醒按时服药",
+                             "times":  "2次"
+                         }
+                     ]
+    },
+    {
+        "id":  "C200",
+        "price":  200,
+        "type":  "C",
+        "name":  "卧床基础·轻度失能卧床",
+        "adapt":  "轻度长期卧床，翻身拍背、关节简易活动",
+        "brief":  "翻身拍背护理2次｜简易四肢被动拉伸1次｜基础仪容清洁1次",
+        "services":  [
+                         {
+                             "item":  "翻身拍背护理",
+                             "content":  "排痰、更换睡姿防褥疮",
+                             "times":  "2次"
+                         },
+                         {
+                             "item":  "简易四肢被动拉伸",
+                             "content":  "手脚关节放松",
+                             "times":  "1次"
+                         },
+                         {
+                             "item":  "基础仪容清洁",
+                             "content":  "面部手部整理",
+                             "times":  "1次"
+                         },
+                         {
+                             "item":  "健康监测",
+                             "content":  "常规血压血糖登记",
+                             "times":  "4次"
+                         }
+                     ]
+    },
+    {
+        "id":  "A300",
+        "price":  300,
+        "type":  "A",
+        "name":  "轻养护·轻度半自理",
+        "adapt":  "轻度行动不便，清洁+看护喂食+多次陪伴",
+        "brief":  "全套基础仪容助洁1次｜上门探访2次｜助餐服务2次",
+        "services":  [
+                         {
+                             "item":  "全套基础仪容助洁",
+                             "content":  "仪容、手足全套清洁整理",
+                             "times":  "1次"
+                         },
+                         {
+                             "item":  "上门探访",
+                             "content":  "居家陪伴谈心",
+                             "times":  "2次"
+                         },
+                         {
+                             "item":  "助餐服务",
+                             "content":  "喂饭、热餐照料",
+                             "times":  "2次"
+                         },
+                         {
+                             "item":  "健康监测",
+                             "content":  "血压血糖检测记录",
+                             "times":  "4次"
+                         },
+                         {
+                             "item":  "远程关怀",
+                             "content":  "电话健康慰问",
+                             "times":  "4次"
+                         },
+                         {
+                             "item":  "简易肩颈拉伸",
+                             "content":  "上半身放松活动",
+                             "times":  "1次"
+                         }
+                     ]
+    },
+    {
+        "id":  "B300",
+        "price":  300,
+        "type":  "B",
+        "name":  "基础简易康复·肢体僵硬行动不便",
+        "adapt":  "关节僵硬、走路吃力，全身简易肢体拉伸",
+        "brief":  "基础仪容助洁1次｜上门探访3次｜简易关节康复1次",
+        "services":  [
+                         {
+                             "item":  "基础仪容助洁",
+                             "content":  "头面、手足清洁整理",
+                             "times":  "1次"
+                         },
+                         {
+                             "item":  "上门探访",
+                             "content":  "多频次居家巡查谈心",
+                             "times":  "3次"
+                         },
+                         {
+                             "item":  "简易关节康复",
+                             "content":  "四肢被动拉伸活动",
+                             "times":  "1次"
+                         },
+                         {
+                             "item":  "健康监测",
+                             "content":  "多时段体征筛查登记",
+                             "times":  "5次"
+                         },
+                         {
+                             "item":  "远程关怀",
+                             "content":  "电话情绪安抚回访",
+                             "times":  "3次"
+                         },
+                         {
+                             "item":  "助餐服务",
+                             "content":  "热饭辅助进食",
+                             "times":  "2次"
+                         }
+                     ]
+    },
+    {
+        "id":  "C300",
+        "price":  300,
+        "type":  "C",
+        "name":  "卧床基础·术后短期卧床",
+        "adapt":  "术后休养、短期卧床，高频翻身、四肢被动训练",
+        "brief":  "翻身护理3次｜四肢被动康复拉伸2次｜基础仪容整理1次",
+        "services":  [
+                         {
+                             "item":  "翻身护理",
+                             "content":  "定时翻身、背部按摩防护",
+                             "times":  "3次"
+                         },
+                         {
+                             "item":  "四肢被动康复拉伸",
+                             "content":  "手脚关节全套活动",
+                             "times":  "2次"
+                         },
+                         {
+                             "item":  "基础仪容整理",
+                             "content":  "梳头洁面修指甲",
+                             "times":  "1次"
+                         },
+                         {
+                             "item":  "健康监测",
+                             "content":  "基础体征数据记录",
+                             "times":  "4次"
+                         },
+                         {
+                             "item":  "远程情绪安抚",
+                             "content":  "电话陪伴疏导",
+                             "times":  "3次"
+                         }
+                     ]
+    },
+    {
+        "id":  "A400",
+        "price":  400,
+        "type":  "A",
+        "name":  "基础康复·半自理行动障碍",
+        "adapt":  "腿脚不便，定期简易肢体功能训练",
+        "brief":  "全套仪容助洁1次｜上门探访4次｜简易肢体康复1次",
+        "services":  [
+                         {
+                             "item":  "全套仪容助洁",
+                             "content":  "全套个人基础清洁整理",
+                             "times":  "1次"
+                         },
+                         {
+                             "item":  "上门探访",
+                             "content":  "高频上门陪伴看护",
+                             "times":  "4次"
+                         },
+                         {
+                             "item":  "简易肢体康复",
+                             "content":  "关节、肌肉拉伸训练",
+                             "times":  "1次"
+                         },
+                         {
+                             "item":  "健康监测",
+                             "content":  "血压血糖台账记录",
+                             "times":  "6次"
+                         },
+                         {
+                             "item":  "远程关怀",
+                             "content":  "线上用药健康指导",
+                             "times":  "4次"
+                         },
+                         {
+                             "item":  "助餐服务",
+                             "content":  "三餐热饭协助进食",
+                             "times":  "3次"
+                         }
+                     ]
+    },
+    {
+        "id":  "B400",
+        "price":  400,
+        "type":  "B",
+        "name":  "综合慢病·多病半自理",
+        "adapt":  "多种慢性病叠加，高频用药健康管理",
+        "brief":  "全套基础助洁1次｜助餐服务3次｜简易肢体拉伸1次",
+        "services":  [
+                         {
+                             "item":  "全套基础助洁",
+                             "content":  "仪容、手足全套清洁",
+                             "times":  "1次"
+                         },
+                         {
+                             "item":  "助餐服务",
+                             "content":  "三餐热饭、辅助进食",
+                             "times":  "3次"
+                         },
+                         {
+                             "item":  "简易肢体拉伸",
+                             "content":  "四肢放松活动训练",
+                             "times":  "1次"
+                         },
+                         {
+                             "item":  "健康监测",
+                             "content":  "多指标定期监测存档",
+                             "times":  "6次"
+                         },
+                         {
+                             "item":  "远程关怀",
+                             "content":  "定时用药电话回访",
+                             "times":  "4次"
+                         },
+                         {
+                             "item":  "上门谈心探访",
+                             "content":  "居家陪伴2次",
+                             "times":  "2次"
+                         }
+                     ]
+    },
+    {
+        "id":  "C400",
+        "price":  400,
+        "type":  "C",
+        "name":  "中度卧床·长期轻度失能",
+        "adapt":  "长期卧床，频繁翻身、被动四肢活动",
+        "brief":  "翻身拍背护理4次｜被动肢体活动2次｜全套仪容简易整理1次",
+        "services":  [
+                         {
+                             "item":  "翻身拍背护理",
+                             "content":  "排痰、更换卧床体位",
+                             "times":  "4次"
+                         },
+                         {
+                             "item":  "被动肢体活动",
+                             "content":  "四肢辅助拉伸放松",
+                             "times":  "2次"
+                         },
+                         {
+                             "item":  "全套仪容简易整理",
+                             "content":  "梳头洁面修甲1次",
+                             "times":  "1次"
+                         },
+                         {
+                             "item":  "健康监测",
+                             "content":  "全天体征数据登记",
+                             "times":  "6次"
+                         },
+                         {
+                             "item":  "远程家属同步回访",
+                             "content":  "4次",
+                             "times":  "5元"
+                         },
+                         {
+                             "item":  "助餐床边喂食",
+                             "content":  "3次",
+                             "times":  "15元"
+                         }
+                     ]
+    },
+    {
+        "id":  "A500",
+        "price":  500,
+        "type":  "A",
+        "name":  "全维生活·中度失能",
+        "adapt":  "中度失能，日常陪伴喂食、多次仪容整理",
+        "brief":  "全套仪容助洁2次｜上门探访4次｜助餐服务4次",
+        "services":  [
+                         {
+                             "item":  "全套仪容助洁",
+                             "content":  "个人全套基础清洁",
+                             "times":  "2次"
+                         },
+                         {
+                             "item":  "上门探访",
+                             "content":  "日常陪伴安全巡查",
+                             "times":  "4次"
+                         },
+                         {
+                             "item":  "助餐服务",
+                             "content":  "喂食、热餐照料",
+                             "times":  "4次"
+                         },
+                         {
+                             "item":  "健康监测",
+                             "content":  "血压血糖定期检测",
+                             "times":  "6次"
+                         },
+                         {
+                             "item":  "远程关怀",
+                             "content":  "简短电话慰问沟通",
+                             "times":  "2次"
+                         },
+                         {
+                             "item":  "简易全身拉伸",
+                             "content":  "四肢关节训练1次",
+                             "times":  "1次"
+                         }
+                     ]
+    },
+    {
+        "id":  "B500",
+        "price":  500,
+        "type":  "B",
+        "name":  "康复养护·术后恢复",
+        "adapt":  "手术恢复期，简易肌力拉伸养护",
+        "brief":  "全套基础助洁2次｜上门探访3次｜简易肌力康复1次",
+        "services":  [
+                         {
+                             "item":  "全套基础助洁",
+                             "content":  "头面、手足全套整理",
+                             "times":  "2次"
+                         },
+                         {
+                             "item":  "上门探访",
+                             "content":  "术后康复随访谈心",
+                             "times":  "3次"
+                         },
+                         {
+                             "item":  "简易肌力康复",
+                             "content":  "四肢力量拉伸训练",
+                             "times":  "1次"
+                         },
+                         {
+                             "item":  "助餐服务",
+                             "content":  "热饭、辅助用餐照料",
+                             "times":  "3次"
+                         },
+                         {
+                             "item":  "健康监测",
+                             "content":  "术后体征跟踪记录",
+                             "times":  "6次"
+                         },
+                         {
+                             "item":  "远程关怀",
+                             "content":  "康复注意事项指导",
+                             "times":  "3次"
+                         }
+                     ]
+    },
+    {
+        "id":  "C500",
+        "price":  500,
+        "type":  "C",
+        "name":  "卧床精细·皮肤脆弱易压疮",
+        "adapt":  "长期卧床、皮肤薄弱，高频翻身+双次被动康复",
+        "brief":  "翻身护理4次｜被动肢体康复2次｜全套仪容助洁2次",
+        "services":  [
+                         {
+                             "item":  "翻身护理",
+                             "content":  "高频翻身、背部轻柔按摩",
+                             "times":  "4次"
+                         },
+                         {
+                             "item":  "被动肢体康复",
+                             "content":  "四肢关节被动活动2次",
+                             "times":  "2次"
+                         },
+                         {
+                             "item":  "全套仪容助洁",
+                             "content":  "两次面部手足整理",
+                             "times":  "2次"
+                         },
+                         {
+                             "item":  "健康监测",
+                             "content":  "多时段体征台账登记",
+                             "times":  "6次"
+                         },
+                         {
+                             "item":  "床边助餐喂食",
+                             "content":  "4次",
+                             "times":  "15元"
+                         }
+                     ]
+    },
+    {
+        "id":  "A600",
+        "price":  600,
+        "type":  "A",
+        "name":  "康复护理·慢病肢体障碍",
+        "adapt":  "慢性病+腿脚活动受限，多次清洁+康复拉伸",
+        "brief":  "全套仪容助洁2次｜上门探访4次｜简易肢体康复1次",
+        "services":  [
+                         {
+                             "item":  "全套仪容助洁",
+                             "content":  "两套全套个人清洁整理",
+                             "times":  "2次"
+                         },
+                         {
+                             "item":  "上门探访",
+                             "content":  "居家健康安全巡查",
+                             "times":  "4次"
+                         },
+                         {
+                             "item":  "简易肢体康复",
+                             "content":  "关节、肌力拉伸训练",
+                             "times":  "1次"
+                         },
+                         {
+                             "item":  "助餐服务",
+                             "content":  "热餐、辅助自主进食",
+                             "times":  "4次"
+                         },
+                         {
+                             "item":  "健康监测",
+                             "content":  "血压血糖档案记录",
+                             "times":  "6次"
+                         },
+                         {
+                             "item":  "远程关怀",
+                             "content":  "慢病日常养护指导",
+                             "times":  "4次"
+                         }
+                     ]
+    },
+    {
+        "id":  "B600",
+        "price":  600,
+        "type":  "B",
+        "name":  "综合失能·中度多重失能",
+        "adapt":  "中度多重失能老人，全流程日常基础照护",
+        "brief":  "全套基础助洁2次｜助餐服务4次｜简易四肢拉伸2次",
+        "services":  [
+                         {
+                             "item":  "全套基础助洁",
+                             "content":  "两次深度仪容清洁整理",
+                             "times":  "2次"
+                         },
+                         {
+                             "item":  "助餐服务",
+                             "content":  "日常喂饭、热餐照料",
+                             "times":  "4次"
+                         },
+                         {
+                             "item":  "简易四肢拉伸",
+                             "content":  "全身放松活动训练",
+                             "times":  "2次"
+                         },
+                         {
+                             "item":  "上门探访",
+                             "content":  "居家安全隐患排查陪伴",
+                             "times":  "4次"
+                         },
+                         {
+                             "item":  "健康监测",
+                             "content":  "多指标定期筛查存档",
+                             "times":  "6次"
+                         },
+                         {
+                             "item":  "远程关怀",
+                             "content":  "同步家属老人近况",
+                             "times":  "4次"
+                         }
+                     ]
+    },
+    {
+        "id":  "C600",
+        "price":  600,
+        "type":  "C",
+        "name":  "卧床专项康复·肢体退化萎缩",
+        "adapt":  "卧床肢体退化，全套被动四肢活动训练",
+        "brief":  "翻身拍背护理4次｜被动全套康复2次｜全套仪容助洁2次",
+        "services":  [
+                         {
+                             "item":  "翻身拍背护理",
+                             "content":  "定时翻身、辅助排痰",
+                             "times":  "4次"
+                         },
+                         {
+                             "item":  "被动全套康复",
+                             "content":  "四肢全关节被动活动2次",
+                             "times":  "2次"
+                         },
+                         {
+                             "item":  "全套仪容助洁",
+                             "content":  "两次全身仪容整理清洁",
+                             "times":  "2次"
+                         },
+                         {
+                             "item":  "健康监测",
+                             "content":  "多频次体征测量登记",
+                             "times":  "6次"
+                         },
+                         {
+                             "item":  "床边助餐分餐",
+                             "content":  "4次",
+                             "times":  "15元"
+                         },
+                         {
+                             "item":  "远程情绪疏导",
+                             "content":  "4次",
+                             "times":  "5元"
+                         }
+                     ]
+    },
+    {
+        "id":  "A700",
+        "price":  700,
+        "type":  "A",
+        "name":  "失能照护·中重度失能",
+        "adapt":  "中重度失能，高频翻身、全天陪伴喂食",
+        "brief":  "全套仪容助洁2次｜上门探访4次｜翻身护理4次",
+        "services":  [
+                         {
+                             "item":  "全套仪容助洁",
+                             "content":  "两次全套个人清洁整理",
+                             "times":  "2次"
+                         },
+                         {
+                             "item":  "上门探访",
+                             "content":  "日常陪伴、情绪安抚谈心",
+                             "times":  "4次"
+                         },
+                         {
+                             "item":  "翻身护理",
+                             "content":  "定时更换睡姿防褥疮",
+                             "times":  "4次"
+                         },
+                         {
+                             "item":  "助餐服务",
+                             "content":  "分餐喂食、热饭照料",
+                             "times":  "4次"
+                         },
+                         {
+                             "item":  "健康监测",
+                             "content":  "每日血压血糖测量记录",
+                             "times":  "6次"
+                         },
+                         {
+                             "item":  "远程关怀",
+                             "content":  "电话情绪疏导安抚",
+                             "times":  "4次"
+                         },
+                         {
+                             "item":  "简易全身康复拉伸",
+                             "content":  "2次",
+                             "times":  "70元"
+                         }
+                     ]
+    },
+    {
+        "id":  "B700",
+        "price":  700,
+        "type":  "B",
+        "name":  "失能+简易康复养护",
+        "adapt":  "失能伴随四肢僵硬、活动困难",
+        "brief":  "全套仪容助洁2次｜上门探访4次｜助餐服务4次",
+        "services":  [
+                         {
+                             "item":  "全套仪容助洁",
+                             "content":  "两次全套仪容清洁整理",
+                             "times":  "2次"
+                         },
+                         {
+                             "item":  "上门探访",
+                             "content":  "心理陪伴、居家谈心疏导",
+                             "times":  "4次"
+                         },
+                         {
+                             "item":  "助餐服务",
+                             "content":  "三餐喂食、热餐照料",
+                             "times":  "4次"
+                         },
+                         {
+                             "item":  "简易关节拉伸",
+                             "content":  "四肢放松活动训练2次",
+                             "times":  "2次"
+                         },
+                         {
+                             "item":  "翻身护理",
+                             "content":  "卧床体位定时更换",
+                             "times":  "4次"
+                         },
+                         {
+                             "item":  "健康监测",
+                             "content":  "日常体征台账记录",
+                             "times":  "6次"
+                         },
+                         {
+                             "item":  "远程关怀",
+                             "content":  "定期家属沟通回访",
+                             "times":  "4次"
+                         }
+                     ]
+    },
+    {
+        "id":  "C700",
+        "price":  700,
+        "type":  "C",
+        "name":  "卧床重症·完全无自理能力",
+        "adapt":  "长期卧床、完全无法自主行动老人",
+        "brief":  "翻身护理4次｜被动四肢康复2次｜全套仪容助洁2次",
+        "services":  [
+                         {
+                             "item":  "翻身护理",
+                             "content":  "高频翻身、辅助排痰按摩",
+                             "times":  "4次"
+                         },
+                         {
+                             "item":  "被动四肢康复",
+                             "content":  "全关节辅助活动放松2次",
+                             "times":  "2次"
+                         },
+                         {
+                             "item":  "全套仪容助洁",
+                             "content":  "两次全身仪容整理清洁",
+                             "times":  "2次"
+                         },
+                         {
+                             "item":  "健康监测",
+                             "content":  "多指标全天动态登记",
+                             "times":  "6次"
+                         },
+                         {
+                             "item":  "床边全天分餐喂食",
+                             "content":  "4次",
+                             "times":  "20元"
+                         },
+                         {
+                             "item":  "认知陪伴聊天疏导",
+                             "content":  "2次",
+                             "times":  "55元"
+                         }
+                     ]
+    },
+    {
+        "id":  "A800",
+        "price":  800,
+        "type":  "A",
+        "name":  "尊享照料·失能轻度失智",
+        "adapt":  "重度失能+记忆力衰退，基础认知陪伴训练",
+        "brief":  "全套仪容助洁2次｜上门探访4次｜简易认知陪伴2次",
+        "services":  [
+                         {
+                             "item":  "全套仪容助洁",
+                             "content":  "两次全套个人清洁整理",
+                             "times":  "2次"
+                         },
+                         {
+                             "item":  "上门探访",
+                             "content":  "心理疏导、陪伴聊天回忆往事",
+                             "times":  "4次"
+                         },
+                         {
+                             "item":  "简易认知陪伴",
+                             "content":  "记忆引导、语言沟通安抚2次",
+                             "times":  "2次"
+                         },
+                         {
+                             "item":  "健康监测",
+                             "content":  "定时血压血糖测量存档",
+                             "times":  "6次"
+                         },
+                         {
+                             "item":  "远程关怀",
+                             "content":  "线上同步老人状态",
+                             "times":  "4次"
+                         },
+                         {
+                             "item":  "助餐分餐喂食",
+                             "content":  "4次",
+                             "times":  "20元"
+                         },
+                         {
+                             "item":  "全身关节康复拉伸",
+                             "content":  "2次",
+                             "times":  "70元"
+                         }
+                     ]
+    },
+    {
+        "id":  "B800",
+        "price":  800,
+        "type":  "B",
+        "name":  "失能康复+心理关怀",
+        "adapt":  "失能伴随情绪低落，康复拉伸+情绪疏导",
+        "brief":  "全套仪容助洁2次｜上门探访4次｜助餐服务4次",
+        "services":  [
+                         {
+                             "item":  "全套仪容助洁",
+                             "content":  "两次全套仪容清洁整理",
+                             "times":  "2次"
+                         },
+                         {
+                             "item":  "上门探访",
+                             "content":  "谈心陪伴、情绪开导安抚",
+                             "times":  "4次"
+                         },
+                         {
+                             "item":  "助餐服务",
+                             "content":  "热餐、分餐喂食照料",
+                             "times":  "4次"
+                         },
+                         {
+                             "item":  "简易四肢拉伸",
+                             "content":  "关节放松康复训练2次",
+                             "times":  "2次"
+                         },
+                         {
+                             "item":  "认知情绪疏导",
+                             "content":  "陪伴聊天缓解孤独2次",
+                             "times":  "2次"
+                         },
+                         {
+                             "item":  "健康监测",
+                             "content":  "每日体征登记建档",
+                             "times":  "6次"
+                         },
+                         {
+                             "item":  "远程关怀",
+                             "content":  "定期家属沟通反馈",
+                             "times":  "4次"
+                         }
+                     ]
+    },
+    {
+        "id":  "C800",
+        "price":  800,
+        "type":  "C",
+        "name":  "卧床失智·重度认知退化",
+        "adapt":  "卧床老年认知减退、记忆力缺失老人",
+        "brief":  "翻身护理4次｜简易认知唤醒2次｜被动四肢康复2次",
+        "services":  [
+                         {
+                             "item":  "翻身护理",
+                             "content":  "定时翻身、辅助排痰按摩",
+                             "times":  "4次"
+                         },
+                         {
+                             "item":  "简易认知唤醒",
+                             "content":  "怀旧聊天、记忆引导陪伴2次",
+                             "times":  "2次"
+                         },
+                         {
+                             "item":  "被动四肢康复",
+                             "content":  "四肢关节辅助拉伸活动2次",
+                             "times":  "2次"
+                         },
+                         {
+                             "item":  "全套仪容助洁",
+                             "content":  "两次全身仪容整理清洁",
+                             "times":  "2次"
+                         },
+                         {
+                             "item":  "健康监测",
+                             "content":  "多频次体征测量记录",
+                             "times":  "6次"
+                         },
+                         {
+                             "item":  "床边助餐喂食",
+                             "content":  "4次",
+                             "times":  "20元"
+                         },
+                         {
+                             "item":  "远程家属同步回访",
+                             "content":  "4次",
+                             "times":  "5元"
+                         }
+                     ]
+    },
+    {
+        "id":  "A900",
+        "price":  900,
+        "type":  "A",
+        "name":  "深度康复·术后行动障碍",
+        "adapt":  "大型手术恢复期，双次简易肢体康复训练",
+        "brief":  "全套仪容助洁2次｜上门探访4次｜肢体康复训练2次",
+        "services":  [
+                         {
+                             "item":  "全套仪容助洁",
+                             "content":  "两次全套深度清洁整理",
+                             "times":  "2次"
+                         },
+                         {
+                             "item":  "上门探访",
+                             "content":  "术后康复随访谈心",
+                             "times":  "4次"
+                         },
+                         {
+                             "item":  "肢体康复训练",
+                             "content":  "肌力、步态两次拉伸训练2次",
+                             "times":  "2次"
+                         },
+                         {
+                             "item":  "助餐服务",
+                             "content":  "膳食喂食、热饭照料",
+                             "times":  "4次"
+                         },
+                         {
+                             "item":  "健康监测",
+                             "content":  "全天多时段体征记录",
+                             "times":  "8次"
+                         },
+                         {
+                             "item":  "远程关怀",
+                             "content":  "用药、康复注意事项提醒",
+                             "times":  "4次"
+                         },
+                         {
+                             "item":  "认知陪伴疏导",
+                             "content":  "2次",
+                             "times":  "65元"
+                         }
+                     ]
+    },
+    {
+        "id":  "B900",
+        "price":  900,
+        "type":  "B",
+        "name":  "慢病综合康复养护",
+        "adapt":  "多种慢性病叠加、四肢机能衰退老人",
+        "brief":  "全套仪容助洁2次｜上门探访4次｜助餐服务4次",
+        "services":  [
+                         {
+                             "item":  "全套仪容助洁",
+                             "content":  "两次全套仪容清洁整理",
+                             "times":  "2次"
+                         },
+                         {
+                             "item":  "上门探访",
+                             "content":  "居家健康隐患巡查陪伴",
+                             "times":  "4次"
+                         },
+                         {
+                             "item":  "助餐服务",
+                             "content":  "热餐、辅助喂食照料",
+                             "times":  "4次"
+                         },
+                         {
+                             "item":  "肢体康复训练",
+                             "content":  "双次四肢肌力拉伸活动2次",
+                             "times":  "2次"
+                         },
+                         {
+                             "item":  "健康监测",
+                             "content":  "全天体征数据存档登记",
+                             "times":  "8次"
+                         },
+                         {
+                             "item":  "远程关怀",
+                             "content":  "慢病居家养护指导回访",
+                             "times":  "4次"
+                         },
+                         {
+                             "item":  "认知怀旧陪伴",
+                             "content":  "2次",
+                             "times":  "70元"
+                         }
+                     ]
+    },
+    {
+        "id":  "C900",
+        "price":  900,
+        "type":  "C",
+        "name":  "卧床系统化简易康复",
+        "adapt":  "常年卧床关节僵硬，每日双次被动四肢训练",
+        "brief":  "翻身护理4次｜被动康复训练2次｜全套仪容助洁2次",
+        "services":  [
+                         {
+                             "item":  "翻身护理",
+                             "content":  "高频翻身、背部防压疮按摩",
+                             "times":  "4次"
+                         },
+                         {
+                             "item":  "被动康复训练",
+                             "content":  "双次全四肢关节活动拉伸2次",
+                             "times":  "2次"
+                         },
+                         {
+                             "item":  "全套仪容助洁",
+                             "content":  "两次全身仪容整理清洁",
+                             "times":  "2次"
+                         },
+                         {
+                             "item":  "健康监测",
+                             "content":  "全天高频体征跟踪记录",
+                             "times":  "8次"
+                         },
+                         {
+                             "item":  "床边全天分餐喂食",
+                             "content":  "4次",
+                             "times":  "20元"
+                         },
+                         {
+                             "item":  "认知情绪安抚陪伴",
+                             "content":  "2次",
+                             "times":  "70元"
+                         }
+                     ]
+    },
+    {
+        "id":  "A1000",
+        "price":  1000,
+        "type":  "A",
+        "name":  "4小时日间专属陪护",
+        "adapt":  "子女白天外出，4小时专人全程居家看护",
+        "brief":  "全套仪容助洁2次｜日间全程陪护1次｜翻身护理4次",
+        "services":  [
+                         {
+                             "item":  "全套仪容助洁",
+                             "content":  "两次全套个人清洁整理",
+                             "times":  "2次"
+                         },
+                         {
+                             "item":  "日间全程陪护",
+                             "content":  "4小时专人居家值守看护",
+                             "times":  "1次"
+                         },
+                         {
+                             "item":  "翻身护理",
+                             "content":  "定时翻身、辅助排痰按摩",
+                             "times":  "4次"
+                         },
+                         {
+                             "item":  "助餐服务",
+                             "content":  "三餐分餐喂食、热饭照料",
+                             "times":  "4次"
+                         },
+                         {
+                             "item":  "健康监测",
+                             "content":  "全天多时段健康建档",
+                             "times":  "8次"
+                         },
+                         {
+                             "item":  "远程关怀",
+                             "content":  "同步家属老人全天情况",
+                             "times":  "4次"
+                         },
+                         {
+                             "item":  "双次肢体康复训练",
+                             "content":  "2次",
+                             "times":  "85元"
+                         }
+                     ]
+    },
+    {
+        "id":  "B1000",
+        "price":  1000,
+        "type":  "B",
+        "name":  "日间陪护+简易康复",
+        "adapt":  "白天无人照料，兼顾日常看护与四肢拉伸训练",
+        "brief":  "全套仪容助洁2次｜日间全程陪护1次｜翻身护理4次",
+        "services":  [
+                         {
+                             "item":  "全套仪容助洁",
+                             "content":  "两次全套仪容清洁整理",
+                             "times":  "2次"
+                         },
+                         {
+                             "item":  "日间全程陪护",
+                             "content":  "4小时居家专人陪伴看护",
+                             "times":  "1次"
+                         },
+                         {
+                             "item":  "翻身护理",
+                             "content":  "卧床体位定时更换防护",
+                             "times":  "4次"
+                         },
+                         {
+                             "item":  "简易关节拉伸",
+                             "content":  "四肢放松康复训练2次",
+                             "times":  "2次"
+                         },
+                         {
+                             "item":  "助餐服务",
+                             "content":  "三餐热饭、辅助进食照料",
+                             "times":  "4次"
+                         },
+                         {
+                             "item":  "健康监测",
+                             "content":  "全天体征台账记录存档",
+                             "times":  "8次"
+                         },
+                         {
+                             "item":  "远程关怀",
+                             "content":  "每日健康状况电话回访",
+                             "times":  "4次"
+                         }
+                     ]
+    },
+    {
+        "id":  "C1000",
+        "price":  1000,
+        "type":  "C",
+        "name":  "日间卧床重症陪护",
+        "adapt":  "白天卧床无家属贴身照料老人",
+        "brief":  "日间全程陪护1次｜翻身护理4次｜被动四肢康复2次",
+        "services":  [
+                         {
+                             "item":  "日间全程陪护",
+                             "content":  "4小时床旁不间断值守照料",
+                             "times":  "1次"
+                         },
+                         {
+                             "item":  "翻身护理",
+                             "content":  "高频翻身、背部防压疮按摩",
+                             "times":  "4次"
+                         },
+                         {
+                             "item":  "被动四肢康复",
+                             "content":  "全关节辅助拉伸活动训练2次",
+                             "times":  "2次"
+                         },
+                         {
+                             "item":  "全套仪容助洁",
+                             "content":  "两次全身仪容整理清洁",
+                             "times":  "2次"
+                         },
+                         {
+                             "item":  "健康监测",
+                             "content":  "全天多时段体征测量登记",
+                             "times":  "8次"
+                         },
+                         {
+                             "item":  "床边全天喂食分餐",
+                             "content":  "4次",
+                             "times":  "20元"
+                         },
+                         {
+                             "item":  "认知陪伴疏导",
+                             "content":  "2次",
+                             "times":  "70元"
+                         }
+                     ]
+    },
+    {
+        "id":  "A1100",
+        "price":  1100,
+        "type":  "A",
+        "name":  "加长日间·失能轻度认知",
+        "adapt":  "家属长时间外出，5小时陪护+康复+认知陪伴",
+        "brief":  "全套仪容助洁2次｜加长日间陪护1次｜翻身护理4次",
+        "services":  [
+                         {
+                             "item":  "全套仪容助洁",
+                             "content":  "两次全套仪容清洁整理",
+                             "times":  "2次"
+                         },
+                         {
+                             "item":  "加长日间陪护",
+                             "content":  "5小时全程居家专人值守",
+                             "times":  "1次"
+                         },
+                         {
+                             "item":  "翻身护理",
+                             "content":  "定时翻身、辅助排痰按摩",
+                             "times":  "4次"
+                         },
+                         {
+                             "item":  "助餐服务",
+                             "content":  "分餐喂食、热饭照料",
+                             "times":  "4次"
+                         },
+                         {
+                             "item":  "简易肌力康复",
+                             "content":  "四肢拉伸力量训练2次",
+                             "times":  "2次"
+                         },
+                         {
+                             "item":  "认知陪伴疏导",
+                             "content":  "怀旧聊天、情绪安抚陪伴2次",
+                             "times":  "2次"
+                         },
+                         {
+                             "item":  "健康监测",
+                             "content":  "全天多时段健康档案登记",
+                             "times":  "8次"
+                         },
+                         {
+                             "item":  "远程关怀",
+                             "content":  "同步家属老人全天状态",
+                             "times":  "4次"
+                         }
+                     ]
+    },
+    {
+        "id":  "B1100",
+        "price":  1100,
+        "type":  "B",
+        "name":  "日间陪护+深度慢病康复",
+        "adapt":  "多病共存，5小时看护搭配双次康复拉伸",
+        "brief":  "全套仪容助洁2次｜加长日间陪护1次｜翻身护理4次",
+        "services":  [
+                         {
+                             "item":  "全套仪容助洁",
+                             "content":  "两次全套深度清洁整理",
+                             "times":  "2次"
+                         },
+                         {
+                             "item":  "加长日间陪护",
+                             "content":  "5小时居家全程陪伴看护",
+                             "times":  "1次"
+                         },
+                         {
+                             "item":  "翻身护理",
+                             "content":  "卧床体位更换、防压疮按摩",
+                             "times":  "4次"
+                         },
+                         {
+                             "item":  "肢体康复训练",
+                             "content":  "双次四肢关节拉伸放松2次",
+                             "times":  "2次"
+                         },
+                         {
+                             "item":  "助餐服务",
+                             "content":  "膳食调整、辅助用餐照料",
+                             "times":  "4次"
+                         },
+                         {
+                             "item":  "健康监测",
+                             "content":  "全天血压血糖跟踪存档",
+                             "times":  "8次"
+                         },
+                         {
+                             "item":  "远程关怀",
+                             "content":  "用药提醒、慢病养护回访",
+                             "times":  "4次"
+                         }
+                     ]
+    },
+    {
+        "id":  "C1100",
+        "price":  1100,
+        "type":  "C",
+        "name":  "5小时卧床重症基础照护",
+        "adapt":  "卧床认知减退，5小时不间断床旁照料",
+        "brief":  "加长日间陪护1次｜翻身护理4次｜被动康复训练2次",
+        "services":  [
+                         {
+                             "item":  "加长日间陪护",
+                             "content":  "5小时重症床旁专人值守",
+                             "times":  "1次"
+                         },
+                         {
+                             "item":  "翻身护理",
+                             "content":  "高频翻身、辅助排痰按摩",
+                             "times":  "4次"
+                         },
+                         {
+                             "item":  "被动康复训练",
+                             "content":  "双次全四肢关节活动拉伸2次",
+                             "times":  "2次"
+                         },
+                         {
+                             "item":  "认知陪伴疏导",
+                             "content":  "记忆唤醒、情绪安抚聊天2次",
+                             "times":  "2次"
+                         },
+                         {
+                             "item":  "全套仪容助洁",
+                             "content":  "两次全屋仪容整理清洁",
+                             "times":  "2次"
+                         },
+                         {
+                             "item":  "健康监测",
+                             "content":  "全天动态体征台账登记",
+                             "times":  "8次"
+                         },
+                         {
+                             "item":  "床边全天分餐喂食",
+                             "content":  "4次",
+                             "times":  "20元"
+                         },
+                         {
+                             "item":  "远程家属同步回访",
+                             "content":  "4次",
+                             "times":  "5元"
+                         }
+                     ]
+    },
+    {
+        "id":  "A1200",
+        "price":  1200,
+        "type":  "A",
+        "name":  "全日康复认知·长期卧床机能退化",
+        "adapt":  "",
+        "brief":  "全套仪容助洁2次｜肢体康复训练2次｜认知陪伴疏导2次",
+        "services":  [
+                         {
+                             "item":  "全套仪容助洁",
+                             "content":  "两次全套个人清洁整理",
+                             "times":  "2次"
+                         },
+                         {
+                             "item":  "肢体康复训练",
+                             "content":  "双次四肢被动拉伸活动2次",
+                             "times":  "2次"
+                         },
+                         {
+                             "item":  "认知陪伴疏导",
+                             "content":  "双次怀旧聊天、情绪安抚2次",
+                             "times":  "2次"
+                         },
+                         {
+                             "item":  "翻身护理",
+                             "content":  "定时翻身、背部防压疮按摩",
+                             "times":  "4次"
+                         },
+                         {
+                             "item":  "健康监测",
+                             "content":  "全天多频次体征登记存档",
+                             "times":  "8次"
+                         },
+                         {
+                             "item":  "全天多频次助餐分餐",
+                             "content":  "5次",
+                             "times":  "20元"
+                         },
+                         {
+                             "item":  "远程家属定期回访",
+                             "content":  "6次",
+                             "times":  "5元"
+                         },
+                         {
+                             "item":  "日间全天陪伴谈心",
+                             "content":  "4次",
+                             "times":  "25元"
+                         }
+                     ]
+    },
+    {
+        "id":  "B1200",
+        "price":  1200,
+        "type":  "B",
+        "name":  "卧床慢病综合基础管理",
+        "adapt":  "",
+        "brief":  "全套仪容助洁2次｜肢体康复训练2次｜认知陪伴疏导2次",
+        "services":  [
+                         {
+                             "item":  "全套仪容助洁",
+                             "content":  "两次全套深度清洁整理",
+                             "times":  "2次"
+                         },
+                         {
+                             "item":  "肢体康复训练",
+                             "content":  "双次四肢功能拉伸训练2次",
+                             "times":  "2次"
+                         },
+                         {
+                             "item":  "认知陪伴疏导",
+                             "content":  "日常聊天、认知安抚陪伴2次",
+                             "times":  "2次"
+                         },
+                         {
+                             "item":  "翻身护理",
+                             "content":  "卧床体位更换、辅助排痰",
+                             "times":  "4次"
+                         },
+                         {
+                             "item":  "健康监测",
+                             "content":  "全天多指标动态跟踪记录",
+                             "times":  "8次"
+                         },
+                         {
+                             "item":  "全天五轮助餐喂食",
+                             "content":  "5次",
+                             "times":  "20元"
+                         },
+                         {
+                             "item":  "高频上门陪伴巡查",
+                             "content":  "5次",
+                             "times":  "28元"
+                         }
+                     ]
+    },
+    {
+        "id":  "C1200",
+        "price":  1200,
+        "type":  "C",
+        "name":  "卧床重症综合基础照料",
+        "adapt":  "",
+        "brief":  "翻身护理4次｜被动康复训练2次｜认知情绪疏导2次",
+        "services":  [
+                         {
+                             "item":  "翻身护理",
+                             "content":  "高频翻身、背部轻柔按摩防护",
+                             "times":  "4次"
+                         },
+                         {
+                             "item":  "被动康复训练",
+                             "content":  "双次全身四肢关节拉伸2次",
+                             "times":  "2次"
+                         },
+                         {
+                             "item":  "认知情绪疏导",
+                             "content":  "全天分两次安抚陪伴聊天2次",
+                             "times":  "2次"
+                         },
+                         {
+                             "item":  "全套仪容助洁",
+                             "content":  "两次全屋仪容深度整理清洁",
+                             "times":  "2次"
+                         },
+                         {
+                             "item":  "健康监测",
+                             "content":  "全天动态体征数据登记",
+                             "times":  "8次"
+                         },
+                         {
+                             "item":  "全天五轮床边喂食",
+                             "content":  "5次",
+                             "times":  "20元"
+                         },
+                         {
+                             "item":  "全天多时段床旁陪护谈心",
+                             "content":  "6次",
+                             "times":  "27元"
+                         }
+                     ]
+    },
+    {
+        "id":  "A1300",
+        "price":  1300,
+        "type":  "A",
+        "name":  "7小时全日认知养护",
+        "adapt":  "",
+        "brief":  "全套仪容助洁2次｜加长全日陪护1次｜翻身护理4次",
+        "services":  [
+                         {
+                             "item":  "全套仪容助洁",
+                             "content":  "两次全套仪容清洁整理",
+                             "times":  "2次"
+                         },
+                         {
+                             "item":  "加长全日陪护",
+                             "content":  "7小时居家全程专人值守看护",
+                             "times":  "1次"
+                         },
+                         {
+                             "item":  "翻身护理",
+                             "content":  "定时翻身、辅助排痰按摩",
+                             "times":  "4次"
+                         },
+                         {
+                             "item":  "助餐服务",
+                             "content":  "三餐喂食、热饭照料",
+                             "times":  "4次"
+                         },
+                         {
+                             "item":  "简易肌力康复",
+                             "content":  "单次四肢关节拉伸训练2次",
+                             "times":  "2次"
+                         },
+                         {
+                             "item":  "认知陪伴疏导",
+                             "content":  "双次怀旧、情绪安抚陪伴2次",
+                             "times":  "2次"
+                         },
+                         {
+                             "item":  "健康监测",
+                             "content":  "全天健康档案台账登记",
+                             "times":  "8次"
+                         },
+                         {
+                             "item":  "远程家属同步反馈",
+                             "content":  "5次",
+                             "times":  "5元"
+                         }
+                     ]
+    },
+    {
+        "id":  "B1300",
+        "price":  1300,
+        "type":  "B",
+        "name":  "7小时慢病深度简易康复",
+        "adapt":  "",
+        "brief":  "全套仪容助洁2次｜加长全日陪护1次｜翻身护理4次",
+        "services":  [
+                         {
+                             "item":  "全套仪容助洁",
+                             "content":  "两次全套深度清洁整理",
+                             "times":  "2次"
+                         },
+                         {
+                             "item":  "加长全日陪护",
+                             "content":  "7小时居家全程陪伴看护",
+                             "times":  "1次"
+                         },
+                         {
+                             "item":  "翻身护理",
+                             "content":  "卧床体位更换、防压疮按摩",
+                             "times":  "4次"
+                         },
+                         {
+                             "item":  "肢体康复训练",
+                             "content":  "双次四肢关节拉伸放松活动2次",
+                             "times":  "2次"
+                         },
+                         {
+                             "item":  "助餐服务",
+                             "content":  "膳食调整、辅助用餐照料",
+                             "times":  "4次"
+                         },
+                         {
+                             "item":  "健康监测",
+                             "content":  "全天血压血糖动态记录存档",
+                             "times":  "8次"
+                         },
+                         {
+                             "item":  "远程关怀",
+                             "content":  "用药提醒、慢病养护回访沟通",
+                             "times":  "5次"
+                         }
+                     ]
+    },
+    {
+        "id":  "C1300",
+        "price":  1300,
+        "type":  "C",
+        "name":  "7小时卧床重症基础照料",
+        "adapt":  "",
+        "brief":  "加长全日陪护1次｜翻身护理4次｜被动康复训练2次",
+        "services":  [
+                         {
+                             "item":  "加长全日陪护",
+                             "content":  "7小时重症床旁不间断值守",
+                             "times":  "1次"
+                         },
+                         {
+                             "item":  "翻身护理",
+                             "content":  "高频翻身、背部轻柔防压疮按摩",
+                             "times":  "4次"
+                         },
+                         {
+                             "item":  "被动康复训练",
+                             "content":  "双次四肢全关节拉伸活动2次",
+                             "times":  "2次"
+                         },
+                         {
+                             "item":  "认知情绪疏导",
+                             "content":  "全天两次记忆唤醒安抚聊天2次",
+                             "times":  "2次"
+                         },
+                         {
+                             "item":  "全套仪容助洁",
+                             "content":  "两次全屋仪容深度整理清洁",
+                             "times":  "2次"
+                         },
+                         {
+                             "item":  "健康监测",
+                             "content":  "全天动态体征数据登记存档",
+                             "times":  "8次"
+                         },
+                         {
+                             "item":  "全天多轮床边喂食",
+                             "content":  "5次",
+                             "times":  "20元"
+                         },
+                         {
+                             "item":  "远程定期家属回访",
+                             "content":  "5次",
+                             "times":  "5元"
+                         }
+                     ]
+    },
+    {
+        "id":  "A1400",
+        "price":  1400,
+        "type":  "A",
+        "name":  "慢病长期综合养护",
+        "adapt":  "",
+        "brief":  "全套仪容助洁2次｜肢体康复训练2次｜翻身护理4次",
+        "services":  [
+                         {
+                             "item":  "全套仪容助洁",
+                             "content":  "两次全屋基础清洁整理",
+                             "times":  "2次"
+                         },
+                         {
+                             "item":  "肢体康复训练",
+                             "content":  "双次四肢被动拉伸活动2次",
+                             "times":  "2次"
+                         },
+                         {
+                             "item":  "翻身护理",
+                             "content":  "定时翻身、辅助排痰按摩防护",
+                             "times":  "4次"
+                         },
+                         {
+                             "item":  "健康监测",
+                             "content":  "全天体征汇总台账登记",
+                             "times":  "8次"
+                         },
+                         {
+                             "item":  "全天多频次助餐分餐",
+                             "content":  "6次",
+                             "times":  "20元"
+                         },
+                         {
+                             "item":  "全日多轮上门陪伴谈心",
+                             "content":  "6次",
+                             "times":  "30元"
+                         },
+                         {
+                             "item":  "双次认知情绪疏导陪伴",
+                             "content":  "2次",
+                             "times":  "80元"
+                         }
+                     ]
+    },
+    {
+        "id":  "B1400",
+        "price":  1400,
+        "type":  "B",
+        "name":  "术后居家简易康复养护",
+        "adapt":  "",
+        "brief":  "全套仪容助洁2次｜肢体康复训练2次｜翻身体位护理4次",
+        "services":  [
+                         {
+                             "item":  "全套仪容助洁",
+                             "content":  "两次全屋深度仪容整理清洁",
+                             "times":  "2次"
+                         },
+                         {
+                             "item":  "肢体康复训练",
+                             "content":  "双次四肢关节康复拉伸2次",
+                             "times":  "2次"
+                         },
+                         {
+                             "item":  "翻身体位护理",
+                             "content":  "定时更换睡姿排痰4次",
+                             "times":  "4次"
+                         },
+                         {
+                             "item":  "全天六轮床边助餐喂食",
+                             "content":  "6次",
+                             "times":  "20元"
+                         },
+                         {
+                             "item":  "高频认知怀旧陪伴疏导",
+                             "content":  "2次",
+                             "times":  "80元"
+                         },
+                         {
+                             "item":  "全天高频上门康复随访",
+                             "content":  "6次",
+                             "times":  "28元"
+                         },
+                         {
+                             "item":  "全天多指标健康监测",
+                             "content":  "8次",
+                             "times":  "5元"
+                         }
+                     ]
+    },
+    {
+        "id":  "C1400",
+        "price":  1400,
+        "type":  "C",
+        "name":  "长期卧床综合养护",
+        "adapt":  "",
+        "brief":  "翻身高频护理4次｜双次全套被动肢体康复100元｜2次320元",
+        "services":  [
+                         {
+                             "item":  "翻身高频护理",
+                             "content":  "每日4次翻身排痰按摩",
+                             "times":  "4次"
+                         },
+                         {
+                             "item":  "双次全套被动肢体康复",
+                             "content":  "2次",
+                             "times":  "100元"
+                         },
+                         {
+                             "item":  "2次",
+                             "content":  "80元",
+                             "times":  "320元"
+                         },
+                         {
+                             "item":  "80元",
+                             "content":  "160元",
+                             "times":  "60-80分钟/次"
+                         },
+                         {
+                             "item":  "120元",
+                             "content":  "15-30分钟/次",
+                             "times":  "全天多时段床旁陪护谈心"
+                         },
+                         {
+                             "item":  "10-20分钟/次",
+                             "content":  "全天动态体征高频监测",
+                             "times":  "8次"
+                         }
+                     ]
+    },
+    {
+        "id":  "A1500",
+        "price":  1500,
+        "type":  "A",
+        "name":  "全日深度照料·自理/轻度失智",
+        "adapt":  "高龄独居、轻度认知减退、需全天陪伴看护",
+        "brief":  "全套仪容助洁2次｜全日陪护1次｜助餐服务3次",
+        "services":  [
+                         {
+                             "item":  "全套仪容助洁",
+                             "content":  "两次全套个人清洁整理",
+                             "times":  "2次"
+                         },
+                         {
+                             "item":  "全日陪护",
+                             "content":  "8小时专人居家值守",
+                             "times":  "1次"
+                         },
+                         {
+                             "item":  "助餐服务",
+                             "content":  "三餐热饭、协助进食",
+                             "times":  "3次"
+                         },
+                         {
+                             "item":  "简易肢体康复",
+                             "content":  "四肢拉伸训练2次",
+                             "times":  "2次"
+                         },
+                         {
+                             "item":  "认知陪伴疏导",
+                             "content":  "怀旧聊天、情绪安抚2次",
+                             "times":  "2次"
+                         },
+                         {
+                             "item":  "翻身护理",
+                             "content":  "定时翻身、背部按摩4次",
+                             "times":  "4次"
+                         },
+                         {
+                             "item":  "健康监测",
+                             "content":  "血压血糖记录8次",
+                             "times":  "8次"
+                         },
+                         {
+                             "item":  "远程关怀",
+                             "content":  "同步家属老人状态4次",
+                             "times":  "4次"
+                         }
+                     ]
+    },
+    {
+        "id":  "B1500",
+        "price":  1500,
+        "type":  "B",
+        "name":  "慢病全日照护·半自理多病",
+        "adapt":  "多种慢病、行动受限、全天照护+康复",
+        "brief":  "全套仪容助洁2次｜全日陪护1次｜翻身护理4次",
+        "services":  [
+                         {
+                             "item":  "全套仪容助洁",
+                             "content":  "两次深度个人清洁整理",
+                             "times":  "2次"
+                         },
+                         {
+                             "item":  "全日陪护",
+                             "content":  "8小时居家全程看护",
+                             "times":  "1次"
+                         },
+                         {
+                             "item":  "翻身护理",
+                             "content":  "定时翻身、防压疮按摩4次",
+                             "times":  "4次"
+                         },
+                         {
+                             "item":  "肢体康复训练",
+                             "content":  "双次四肢关节拉伸2次",
+                             "times":  "2次"
+                         },
+                         {
+                             "item":  "助餐服务",
+                             "content":  "三餐喂食照料3次",
+                             "times":  "3次"
+                         },
+                         {
+                             "item":  "健康监测",
+                             "content":  "全天体征跟踪8次",
+                             "times":  "8次"
+                         },
+                         {
+                             "item":  "认知陪伴疏导",
+                             "content":  "情绪安抚陪伴2次",
+                             "times":  "2次"
+                         },
+                         {
+                             "item":  "远程关怀",
+                             "content":  "用药提醒、回访4次",
+                             "times":  "4次"
+                         }
+                     ]
+    },
+    {
+        "id":  "C1500",
+        "price":  1500,
+        "type":  "C",
+        "name":  "卧床全日重症照护·完全失能",
+        "adapt":  "长期卧床、无自理能力、高频翻身、全天床旁看护",
+        "brief":  "全日陪护1次｜翻身护理5次｜被动康复训练2次",
+        "services":  [
+                         {
+                             "item":  "全日陪护",
+                             "content":  "8小时床旁不间断值守",
+                             "times":  "1次"
+                         },
+                         {
+                             "item":  "翻身护理",
+                             "content":  "高频翻身、排痰按摩5次",
+                             "times":  "5次"
+                         },
+                         {
+                             "item":  "被动康复训练",
+                             "content":  "双次四肢全关节活动2次",
+                             "times":  "2次"
+                         },
+                         {
+                             "item":  "认知情绪疏导",
+                             "content":  "记忆唤醒、安抚聊天2次",
+                             "times":  "2次"
+                         },
+                         {
+                             "item":  "全套仪容助洁",
+                             "content":  "仪容整理清洁2次",
+                             "times":  "2次"
+                         },
+                         {
+                             "item":  "多轮床边助餐喂食5次",
+                             "content":  "5次",
+                             "times":  "20元"
+                         },
+                         {
+                             "item":  "全天高频体征记录8次",
+                             "content":  "8次",
+                             "times":  "5元"
+                         },
+                         {
+                             "item":  "全天多轮谈心陪护6次",
+                             "content":  "6次",
+                             "times":  "27元"
+                         }
+                     ]
+    },
+    {
+        "id":  "A1600",
+        "price":  1600,
+        "type":  "A",
+        "name":  "全日尊享照料·高龄失能",
+        "adapt":  "高龄、中度失能、全天陪伴+认知+康复",
+        "brief":  "全套仪容助洁2次｜加长全日陪护1次｜助餐服务3次",
+        "services":  [
+                         {
+                             "item":  "全套仪容助洁",
+                             "content":  "深度个人清洁整理2次",
+                             "times":  "2次"
+                         },
+                         {
+                             "item":  "加长全日陪护",
+                             "content":  "9小时专人居家值守",
+                             "times":  "1次"
+                         },
+                         {
+                             "item":  "助餐服务",
+                             "content":  "三餐喂食照料3次",
+                             "times":  "3次"
+                         },
+                         {
+                             "item":  "肢体康复训练",
+                             "content":  "双次肌力拉伸2次",
+                             "times":  "2次"
+                         },
+                         {
+                             "item":  "认知陪伴疏导",
+                             "content":  "怀旧聊天、情绪安抚2次",
+                             "times":  "2次"
+                         },
+                         {
+                             "item":  "翻身护理",
+                             "content":  "定时翻身、防压疮按摩4次",
+                             "times":  "4次"
+                         },
+                         {
+                             "item":  "健康监测",
+                             "content":  "全天体征档案8次",
+                             "times":  "8次"
+                         },
+                         {
+                             "item":  "远程关怀",
+                             "content":  "家属同步反馈4次",
+                             "times":  "4次"
+                         },
+                         {
+                             "item":  "全天多频次上门陪伴5次",
+                             "content":  "5次",
+                             "times":  "28元"
+                         }
+                     ]
+    },
+    {
+        "id":  "B1600",
+        "price":  1600,
+        "type":  "B",
+        "name":  "慢病深度康复·重度半自理",
+        "adapt":  "重度慢病、术后康复、9小时看护+双次康复",
+        "brief":  "全套仪容助洁2次｜加长全日陪护1次｜翻身护理4次",
+        "services":  [
+                         {
+                             "item":  "全套仪容助洁",
+                             "content":  "深度个人清洁整理2次",
+                             "times":  "2次"
+                         },
+                         {
+                             "item":  "加长全日陪护",
+                             "content":  "9小时居家全程看护",
+                             "times":  "1次"
+                         },
+                         {
+                             "item":  "翻身护理",
+                             "content":  "定时翻身、防压疮按摩4次",
+                             "times":  "4次"
+                         },
+                         {
+                             "item":  "肢体康复训练",
+                             "content":  "双次四肢功能拉伸2次",
+                             "times":  "2次"
+                         },
+                         {
+                             "item":  "助餐服务",
+                             "content":  "三餐喂食照料3次",
+                             "times":  "3次"
+                         },
+                         {
+                             "item":  "健康监测",
+                             "content":  "全天体征跟踪8次",
+                             "times":  "8次"
+                         },
+                         {
+                             "item":  "认知陪伴疏导",
+                             "content":  "日常安抚陪伴2次",
+                             "times":  "2次"
+                         },
+                         {
+                             "item":  "远程关怀",
+                             "content":  "用药提醒、回访4次",
+                             "times":  "4次"
+                         },
+                         {
+                             "item":  "全天多轮居家谈心陪护5次",
+                             "content":  "5次",
+                             "times":  "28元"
+                         }
+                     ]
+    },
+    {
+        "id":  "C1600",
+        "price":  1600,
+        "type":  "C",
+        "name":  "卧床重症全日照护·重度失能",
+        "adapt":  "重度卧床、认知障碍、9小时床旁精细照护",
+        "brief":  "加长全日陪护1次｜翻身护理5次｜被动康复训练2次",
+        "services":  [
+                         {
+                             "item":  "加长全日陪护",
+                             "content":  "9小时床旁不间断值守",
+                             "times":  "1次"
+                         },
+                         {
+                             "item":  "翻身护理",
+                             "content":  "高频翻身、排痰按摩5次",
+                             "times":  "5次"
+                         },
+                         {
+                             "item":  "被动康复训练",
+                             "content":  "双次四肢全关节活动2次",
+                             "times":  "2次"
+                         },
+                         {
+                             "item":  "认知情绪疏导",
+                             "content":  "记忆唤醒、安抚聊天2次",
+                             "times":  "2次"
+                         },
+                         {
+                             "item":  "全套仪容助洁",
+                             "content":  "仪容整理清洁2次",
+                             "times":  "2次"
+                         },
+                         {
+                             "item":  "多轮床边助餐喂食5次",
+                             "content":  "5次",
+                             "times":  "20元"
+                         },
+                         {
+                             "item":  "全天高频体征记录8次",
+                             "content":  "8次",
+                             "times":  "5元"
+                         },
+                         {
+                             "item":  "全天多时段床旁谈心陪护7次",
+                             "content":  "7次",
+                             "times":  "30元"
+                         }
+                     ]
+    }
+];
+    const prices = [...new Set(packages.map(p => p.price))].sort((a,b)=>a-b);
+    const typeNames = { A: '自理基础款', B: '半自理养护款', C: '卧床基础款' };
+    const typeDesc = { A: '行动完全自理，居家陪伴、仪容清洁、日常巡查、助餐、健康监测', B: '腿脚不便、慢病老人，增加简易肢体康复、用药提醒、多频次上门', C: '长期轻度卧床，翻身拍背、被动关节拉伸、全天候陪护、情绪安抚' };
+    let currentType = 'A', currentPrice = 100;
+    const packageCard = document.getElementById('packageCard'), budgetInput = document.getElementById('budgetInput'), sheetMask = document.getElementById('sheetMask'), sheet = document.getElementById('sheet'), detailPage = document.getElementById('detailPage');
+    function getPkg(){ return packages.find(p => p.type === currentType && p.price === currentPrice) || packages.find(p => p.type === currentType); }
+    function render(){ document.querySelectorAll('.elder-card').forEach(btn => btn.classList.toggle('active', btn.dataset.type === currentType)); const pkg = getPkg(); const tags = pkg.adapt.split(/[，、,+＋]/).map(t=>t.trim()).filter(Boolean).slice(0,3); const services = pkg.services.slice(0,6); packageCard.innerHTML = `<div class="rec-badge">★ 推荐套餐</div><div class="package-head"><div class="package-name">${pkg.name}</div><div class="package-price">¥${pkg.price}<small>/月</small></div></div><div class="tags">${tags.map(t=>`<span>${t}</span>`).join('')}</div><div class="service-grid">${services.map(s=>`<div class="service-item"><b><i class="dot"></i>${s.item}</b><span>${s.times}/月</span></div>`).join('')}</div><div class="assurance">🛡 服务有保障 · 专业服务团队 · 全程标准化服务</div><div class="actions"><button class="ghost" data-action="detail">查看服务详情</button><button class="primary">立即订购</button></div>`; }
+    function searchBudget(){ const value = Number(String(budgetInput.value || '').replace(/[^\d]/g,'')); if(!value){ budgetInput.focus(); return; } currentPrice = prices.find(price => price >= value) || prices[prices.length - 1]; budgetInput.value = currentPrice; render(); }
+    function openSheet(html){ sheet.innerHTML = html; sheetMask.classList.add('show'); }
+    function closeSheet(){ sheetMask.classList.remove('show'); }
+    function openDetailPage(pkg){ const tags = pkg.adapt.split(/[，、,+＋]/).map(t=>t.trim()).filter(Boolean).slice(0,3); const services = pkg.services.slice(0,6); detailPage.innerHTML = `<div class="detail-top"><button class="detail-back" data-detail-close>‹</button><h1>服务详情</h1><span></span></div><article class="detail-hero"><div class="rec-badge">★ 推荐套餐</div><div class="detail-hero-main"><div class="detail-hero-name">${pkg.name}</div><div class="detail-hero-price">¥${pkg.price}<small>/月</small></div></div><div class="tags">${tags.map(t=>`<span>${t}</span>`).join('')}</div><p class="detail-summary">${pkg.adapt}。${typeDesc[pkg.type]}。</p></article><section class="detail-section"><div class="detail-section-title"><i></i><span>服务内容</span></div><div class="detail-service-grid">${services.map(s=>`<div class="detail-service-row"><i class="dot"></i><b>${s.item}</b> ${s.times}/月</div>`).join('')}</div></section><section class="detail-section"><div class="detail-section-title"><i></i><span>服务说明</span></div><div class="detail-lines"><div class="detail-line"><b>服务时长</b><span>单次约30-60分钟</span></div><div class="detail-line"><b>服务人员</b><span>专业助老员上门</span></div><div class="detail-line"><b>服务方式</b><span>预约后按计划执行</span></div></div></section><section class="detail-section"><div class="detail-section-title"><i></i><span>服务流程</span></div><div class="process"><div class="process-step"><div class="process-num">1</div>下单</div><div class="process-step"><div class="process-num">2</div>电话确认</div><div class="process-step"><div class="process-num">3</div>上门服务</div><div class="process-step"><div class="process-num">4</div>服务反馈</div></div></section><section class="detail-section"><div class="detail-section-title"><i></i><span>服务保障</span></div><div class="guarantee"><span><b>✓</b>服务有保障</span><span><b>✓</b>专业服务团队</span><span><b>✓</b>全程标准化服务</span></div></section><section class="detail-section"><div class="detail-section-title"><i></i><span>温馨提示</span></div><p class="detail-summary">具体服务时间与内容可根据长者实际情况适当调整。</p></section><div class="detail-fixed-actions"><button class="back-list" data-detail-close>返回套餐列表</button><button class="order-now">立即订购</button></div>`; detailPage.classList.add('show'); detailPage.scrollTop = 0; }
+    function subsidySheet(){ return `<div class="handle"></div><div class="sheet-head"><div><h3 class="sheet-title">通用须知</h3><p class="sheet-sub">全档位套餐均可核销本地养老补贴、养老消费券；套餐内同类服务可互换调整次数，总价不变。</p></div><div class="sheet-price">补</div></div><div class="detail-grid"><div class="detail"><b>服务边界</b><span>无洗浴、排泄护理、创伤医疗服务</span></div><div class="detail"><b>异常处理</b><span>洗澡、如厕、伤口问题对接家属或乡镇卫生院</span></div><div class="detail"><b>服务人员</b><span>村级农村照料妇女+村医</span></div><div class="detail"><b>回访登记</b><span>每次服务完成统一电话回访登记</span></div></div><div class="sheet-actions"><button class="ghost-btn" data-close>知道了</button><button class="primary-btn" data-action="match">帮我匹配套餐</button></div>`; }
+    function matcherSheet(){ return `<div class="handle"></div><div class="sheet-head"><div><h3 class="sheet-title">帮我匹配服务包</h3><p class="sheet-sub">按老人状态和预算，快速推荐价位与A/B/C类型。</p></div></div><div class="quiz"><div class="question">老人目前状态？</div><div class="choices"><button class="choice" data-type="A">基本自理，需要陪伴、清洁、助餐</button><button class="choice" data-type="B">半自理/慢病，需要康复、用药提醒</button><button class="choice" data-type="C">卧床/失能，需要翻身拍背、陪护</button></div><div class="question">预算倾向？</div><div class="choices"><button class="choice" data-budget="200">100-200元基础体验</button><button class="choice" data-budget="600">300-600元日常养护</button><button class="choice" data-budget="1000">700-1000元失能/日间陪护</button><button class="choice" data-budget="1600">1100元以上全日照护</button></div><div class="result" id="matchResult"><b>请选择状态和预算</b><p>系统会推荐对应价位下的A/B/C套餐。</p></div></div><div class="sheet-actions"><button class="ghost-btn" data-close>关闭</button><button class="primary-btn" id="calcMatch">生成推荐</button></div>`; }
+    document.addEventListener('click', e => { const target = e.target.closest('[data-type],[data-action],[data-close],[data-detail-close],.choice,#calcMatch,#budgetBtn,.package-card'); if(!target){ if(e.target===sheetMask) closeSheet(); return; } if(target.hasAttribute('data-detail-close')){ detailPage.classList.remove('show'); return; } if(target.id==='budgetBtn'){ searchBudget(); return; } if(target.classList.contains('elder-card')){ currentType = target.dataset.type; render(); return; } if(target.dataset.action==='detail' || target.classList.contains('package-card')){ openDetailPage(getPkg()); return; } if(target.dataset.action==='subsidy'){ openSheet(subsidySheet()); return; } if(target.dataset.action==='match'){ openSheet(matcherSheet()); return; } if(target.dataset.close!==undefined){ closeSheet(); return; } if(target.classList.contains('choice')){ target.parentElement.querySelectorAll('.choice').forEach(c=>c.classList.remove('selected')); target.classList.add('selected'); return; } if(target.id==='calcMatch'){ const type=document.querySelector('.choice.selected[data-type]')?.dataset.type || 'A'; const budget=Number(document.querySelector('.choice.selected[data-budget]')?.dataset.budget || 200); currentType=type; currentPrice=prices.find(p=>p>=budget) || prices[prices.length-1]; budgetInput.value = currentPrice; const pkg=getPkg(); const result=document.getElementById('matchResult'); result.innerHTML=`<b>推荐：¥${currentPrice} ${currentType}类 ${pkg.name}</b><p>${pkg.adapt}。关闭弹层后已自动切换到对应套餐。</p>`; result.classList.add('show'); render(); } });
+    budgetInput.addEventListener('keydown', e => { if(e.key === 'Enter') searchBudget(); });
+    render();
+  </script>
+</body>
+</html>
